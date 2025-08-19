@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Café Billing System</title>
+</head>
+
+<body>
+    <h1>Smart Café Billing System</h1>
+
+    <script>
+        let password = "1234";
+        let totalAmount = 0;
+        let totalItem = 0;
+        let highestPrice = 0;
+        let lowestPrice = 0;
+        let choice;
+
+        do {
+            choice = Number(prompt(
+                "=== Smart Café Billing System ===\n" +
+                "1. Place Order\n" +
+                "2. View Bill\n" +
+                "3. Apply Discount\n" +
+                "4. Change Café Password\n" +
+                "5. View Café Report\n" +
+                "0. Exit\n\nEnter your choice: "
+            ));
+
+            if (choice === 1) 
+            {
+                let orderChoice;
+                do {
+                    orderChoice = Number(prompt(
+                        "=== Café Menu ===\n" +
+                        "1. Coffee (₹50)\n" +
+                        "2. Tea (₹30)\n" +
+                        "3. Sandwich (₹80)\n" +
+                        "4. Pastry (₹100)\n" +
+                        "0. Finish order\n\nEnter your choice: "
+                    ));
+
+                    if (orderChoice === 1) 
+                    {
+                        totalAmount += 50;
+                        totalItem++;
+                        if (50 > highestPrice){
+                            highestPrice = 50;
+                        }
+                        if (lowestPrice === 0){
+                            lowestPrice = 50;
+                        }
+                        else if (50 < lowestPrice){
+                            lowestPrice = 50;
+                        }
+                        console.log("You ordered Coffee. Price: ₹50");
+                        document.write("You ordered Coffee. Price: ₹50 <br>");
+                    }
+                    else if (orderChoice === 2) 
+                    {
+                        totalAmount += 30;
+                        totalItem++;
+                        if (30 > highestPrice){
+                            highestPrice = 30;
+                        }
+                        if (lowestPrice === 0){
+                            lowestPrice = 30;
+                        }
+                        else if (30 < lowestPrice){
+                            lowestPrice = 30;
+                        }
+                        console.log("You ordered Tea. Price: ₹30");
+                        document.write("You ordered Tea. Price: ₹30 <br>");
+                    }
+                    else if (orderChoice === 3) 
+                    {
+                        totalAmount += 80;
+                        totalItem++;
+                        if (80 > highestPrice){
+                            highestPrice = 80;
+                        }
+                        if (lowestPrice === 0){
+                            lowestPrice = 80;
+                        }
+                        else if (80 < lowestPrice){
+                            lowestPrice = 80;
+                        }
+                        console.log("You ordered Sandwich. Price: ₹80");
+                        document.write("You ordered Sandwich. Price: ₹80 <br>");
+                    }
+                    else if (orderChoice === 4) 
+                    {
+                        totalAmount += 100;
+                        totalItem++;
+                        if (100 > highestPrice){
+                            highestPrice = 100;
+                        }
+                        if (lowestPrice === 0){
+                            lowestPrice = 100;
+                        }
+                        else if (100 < lowestPrice){
+                            lowestPrice = 100;
+                        }
+                        console.log("You ordered Pastry. Price: ₹100");
+                        document.write("You ordered Pastry. Price: ₹100 <br>");
+                    }
+                    if (orderChoice !== 0) 
+                    {
+                        console.log("Current Total: ₹" + totalAmount);
+                        document.write("Current Total: ₹" + totalAmount + "<br>");
+                    }
+
+                } while (orderChoice !== 0);
+            }
+
+            else if (choice === 2) 
+            {
+                let gst = totalAmount * 0.05;
+                let grandTotal = totalAmount + gst;
+                console.log("=== Bill ===");
+                console.log("Subtotal: ₹" + totalAmount);
+                console.log("GST (5%): ₹" + gst);
+                console.log("Grand Total: ₹" + grandTotal);
+
+                document.write("<h3>=== Bill ===</h3>");
+                document.write("Subtotal: ₹" + totalAmount + "<br>");
+                document.write("GST (5%): ₹" + gst + "<br>");
+                document.write("Grand Total: ₹" + grandTotal + "<br>");
+            }
+
+            else if (choice === 3) 
+            {
+                let discount = 0;
+                if (totalAmount > 1000) 
+                {
+                    discount = totalAmount * 0.20;
+                } 
+                else if (totalAmount > 500) 
+                {
+                    discount = totalAmount * 0.10;
+                }
+                let finalBill = totalAmount - discount;
+
+                console.log("Original: ₹" + totalAmount);
+                console.log("Discount: ₹" + discount);
+                console.log("Final: ₹" + finalBill);
+
+                document.write("<h3>=== Discount Bill ===</h3>");
+                document.write("Original: ₹" + totalAmount + "<br>");
+                document.write("Discount: ₹" + discount + "<br>");
+                document.write("Final: ₹" + finalBill + "<br>");
+            }
+
+            else if (choice === 4) 
+            {
+                let oldPass = prompt("Enter old password:");
+                if (oldPass === password) 
+                {
+                    let newPass = prompt("Enter new password:");
+                    if (newPass !== password) 
+                    {
+                        password = newPass;
+                        console.log("Password changed successfully.");
+                        document.write("Password changed successfully.<br>");
+                    } 
+                    else 
+                    {
+                        console.log("New password cannot be the same as old password.");
+                        document.write("New password cannot be the same as old password.<br>");
+                    }
+                } 
+                else 
+                {
+                    console.log("Incorrect old password.");
+                    document.write("Incorrect old password.<br>");
+                }
+            }
+
+            else if (choice === 5) 
+            {
+                let avg = totalItem > 0 ? totalAmount / totalItem : 0;
+                console.log("=== Café Report ===");
+                console.log("Total Items Sold: " + totalItem);
+                console.log("Highest Price Item: ₹" + highestPrice);
+                console.log("Lowest Price Item: ₹" + lowestPrice);
+                console.log("Average Item Price: ₹" + avg.toFixed(2));
+
+                document.write("<h3>=== Café Report ===</h3>");
+                document.write("Total Items Sold: " + totalItem + "<br>");
+                document.write("Highest Price Item: ₹" + highestPrice + "<br>");
+                document.write("Lowest Price Item: ₹" + lowestPrice + "<br>");
+                document.write("Average Item Price: ₹" + avg.toFixed(2) + "<br>");
+            }
+
+        } while (choice !== 0);
+
+        console.log("Thank you for using Smart Café Billing System!");
+        document.write("<h3>Thank you for using Smart Café Billing System!</h3>");
+    </script>
+</body>
+
+</html>
